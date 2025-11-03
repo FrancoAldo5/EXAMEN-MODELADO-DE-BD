@@ -1,0 +1,26 @@
+use("techstore_inventory")
+
+db.productos.insertMany([
+  {
+    sku: "P001",
+    nombre: "Smartphone Galaxy S24",
+    precio_unitario: 850,
+    stock: 40,
+    especificaciones: {
+      marca: "Samsung",
+      almacenamiento: "128GB",
+      color: "Negr mate"
+    }
+  },
+  {
+    sku: "P002",
+    nombre: "Laptop HP Victus 15",
+    precio_unitario: 1200,
+    stock: 15,
+    especificaciones: {
+      procesador: "Intel i5",
+      ram: "16GB",
+      almacenamiento: "512GB SSD"
+    }
+  }
+])
