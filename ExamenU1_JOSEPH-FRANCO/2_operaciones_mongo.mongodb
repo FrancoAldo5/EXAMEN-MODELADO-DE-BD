@@ -1,0 +1,85 @@
+use ("gastro_app");
+
+db.platos.drop();// borrar la collection
+
+// Crear la collection platos con sus respectivas validaciones
+db.createCollection("platos", {
+  validator: {
+    $jsonSchema: {
+
+      bsonType: "object",
+      required: ["nombre_plato", "precio", "id_categoria"],
+      properties: {
+            nombre_plato: { bsonType: "string" },
+            precio: { bsonType: "number", minimum: 0 },
+            id_categoria: { bsonType: "number" },
+            es_alcoholica: { bsonType: "bool" },
+            tamano_ml: { bsonType: "number" },
+            alergenos: {
+            bsonType: "array",
+            items: { bsonType: "string" }
+            },
+            es_vegano: { bsonType: "bool" }
+      }
+      
+    }
+  }
+
+});
+
+
+
+//inserciones validas
+use ("gastro_app");
+
+// Bebida 1 con alcohol
+db.platos.insertOne({
+  nombre_plato: "Bebida 1",
+  precio: 3,
+  id_categoria: 3,
+  es_alcoholica: true,
+  tamano_ml: 330
+});
+
+
+use ("gastro_app");// Plato Fuerte
+db.platos.insertOne({
+  nombre_plato: "Plato Fuerte",
+  precio: 8.00,
+  id_categoria: 2,
+  alergenos: ["gluten", "soja"]
+});
+
+use ("gastro_app");// Bebida 2 no alcohólica
+db.platos.insertOne({
+  nombre_plato: "Bebida 2",
+  precio: 1.25,
+  id_categoria: 3,
+  es_alcoholica: false,
+  tamano_ml: 350
+});
+
+
+// Actualización incrementar el valor  de la bebida1
+use ("gastro_app");
+db.platos.updateOne(
+  { nombre_plato: "Bebida 1" },
+  { $inc: { precio: 0.50 } }
+);
+
+// Lectura de las bebidas que tienen campo es_alcoholica y que sea su precio menor a 5
+use ("gastro_app");
+db.platos.find(
+  {
+    es_alcoholica: { $exists: true },
+    precio: { $lt: 5.00 }
+  },
+  {
+    _id: 0,
+    nombre_plato: 1,
+    precio: 1,
+    id_categoria: 1,
+    es_alcoholica: 1,
+    tamano_ml: 1
+  }
+);
